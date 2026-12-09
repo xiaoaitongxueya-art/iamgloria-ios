@@ -20,7 +20,12 @@ final class WebViewController: UIViewController, WKNavigationDelegate {
         web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         web.navigationDelegate = self
         web.scrollView.bounces = false
-        web.scrollView.isScrollEnabled = false
+        web.scrollView.isScrollEnabled = true
+        web.scrollView.alwaysBounceVertical = false
+        web.scrollView.alwaysBounceHorizontal = false
+        if #available(iOS 11.0, *) {
+            web.scrollView.contentInsetAdjustmentBehavior = .never
+        }
         web.isOpaque = false
         web.backgroundColor = .clear
         web.allowsBackForwardNavigationGestures = false
